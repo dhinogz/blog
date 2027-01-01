@@ -1,0 +1,55 @@
+{{ define "main" }}
+<div class="page-intro">
+  {{ if eq .Section "til" }}
+  <h1>Today I Learned</h1>
+  <p class="page-subtitle">Short technical notes, deployment workflows, and discoveries worth keeping.</p>
+  {{ else if eq .Section "blog" }}
+  <h1>Blog</h1>
+  <p class="page-subtitle">Longer essays on systems, tooling, and engineering craft.</p>
+  {{ else }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-subtitle">{{ . }}</p>{{ end }}
+  {{ end }}
+</div>
+
+{{ if gt (len .Pages) 0 }}
+  {{ range .Pages.GroupByDate "2006" }}
+  <div class="year-group">
+    <p class="year-label">{{ .Key }}</p>
+    <ul class="entry-list">
+      {{ range .Pages }}
+      <li class="entry-item">
+        <a class="entry-link" href="{{ .RelPermalink }}">
+          <time class="entry-date" datetime='{{ .Date.Format "2006-01-02" }}'>
+            {{ .Date.Format (default "Jan 2, 2006" $.Site.Params.dateFormat) }}
+          </time>
+          <span class="entry-body">
+            <span class="entry-title">{{ .Title }}</span>
+            {{ with .Description }}
+            <span class="entry-summary">{{ . }}</span>
+            {{ end }}
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+{{ else }}
+<div class="empty-essay-state prose">
+  <span class="fleuron" aria-hidden="true">§</span>
+  <h2>New writing coming soon.</h2>
+  <p>
+    Essays are currently in the drafting room. In the meantime, you can browse shorter engineering notes in <a href="{{ "/til/" | relURL }}">TIL</a> or subscribe via RSS.
+  </p>
+  <a class="rss-hint" href="{{ "/index.xml" | relURL }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 11a9 9 0 0 1 9 9"/>
+      <path d="M4 4a16 16 0 0 1 16 16"/>
+      <circle cx="5" cy="19" r="1"/>
+    </svg>
+    <span>RSS feed at /index.xml</span>
+  </a>
+</div>
+{{ end }}
+{{ end }}

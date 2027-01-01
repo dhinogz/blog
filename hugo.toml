@@ -8,7 +8,7 @@ theme = 'hugo-bearblog'
 # Basic metadata configuration for your blog.
 title = "David Hinojosa" 
 author = "David Hinojosa Gonzalez"
-copyright = "Copyright © 2024, David Hinojosa Gonzalez."
+copyright = "Copyright © 2027, David Hinojosa Gonzalez."
 languageCode = "en-US"
 
 # Generate a nice robots.txt for SEO
@@ -20,7 +20,7 @@ ignoreErrors = ["error-disable-taxonomy"]
 [permalinks]
   blog = '/:year/:month/:day/:slug/'
 
-[Social]
+[params.social]
   twitter = "davidhinojosa__"
 
 [params]
@@ -29,13 +29,13 @@ ignoreErrors = ["error-disable-taxonomy"]
 
   # The path to your "favicon". This should be a square (at least 32px x 32px) png-file.
   # Hint: It's good practise to also put a "favicon.ico"-file into your "static"-folder.
-  favicon = "images/favicon.png"
+  # favicon = "images/favicon.png"
 
   # These "images" are used for the structured data templates. This will show up, when
   # services like Twitter or Slack want to generate a preview of a link to your site.
   # See https://gohugo.io/templates/internal#twitter-cards and
   # https://gohugo.io/templates/internal#open-graph.
-  images = ["images/share.png"]
+  # images = ["images/share.png"]
 
   # Another "title" :-). This one is used as the site_name on the Hugo's internal
   # opengraph structured data template.
@@ -51,6 +51,11 @@ ignoreErrors = ["error-disable-taxonomy"]
   # file. See [Hugo's Format function docs](https://gohugo.io/functions/format/)
   # for details. An example TOML config that uses [ISO
   # 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
-  dateFormat = "Jan 2 2006"
+  dateFormat = "Jan 2, 2006"
 
   twitter_cards = "true"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+

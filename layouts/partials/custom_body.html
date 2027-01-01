@@ -1,0 +1,91 @@
+<script>
+  (function () {
+    var metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+    var themeToggleBtn = document.getElementById("theme-toggle");
+    var darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function readStoredScheme() {
+      try {
+        var val = localStorage.getItem("color-scheme");
+        return val === "light" || val === "dark" ? val : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyScheme(override) {
+      if (override === "light" || override === "dark") {
+        if (metaColorScheme) metaColorScheme.content = override;
+        document.documentElement.dataset.theme = override;
+      } else {
+        if (metaColorScheme) metaColorScheme.content = "light dark";
+        delete document.documentElement.dataset.theme;
+      }
+    }
+
+    function getCurrentRenderedScheme() {
+      var active = document.documentElement.dataset.theme;
+      if (active === "light" || active === "dark") return active;
+      return darkMedia.matches ? "dark" : "light";
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", function () {
+        var systemScheme = darkMedia.matches ? "dark" : "light";
+        var targetScheme = getCurrentRenderedScheme() === "dark" ? "light" : "dark";
+
+        if (targetScheme === systemScheme) {
+          try { localStorage.removeItem("color-scheme"); } catch (e) {}
+          applyScheme(null);
+        } else {
+          try { localStorage.setItem("color-scheme", targetScheme); } catch (e) {}
+          applyScheme(targetScheme);
+        }
+      });
+    }
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === "color-scheme") {
+        applyScheme(readStoredScheme());
+      }
+    });
+
+    document.querySelectorAll(".copy-button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var figure = btn.closest(".code-figure");
+        var codeEl = figure ? figure.querySelector("pre code") : null;
+        if (!codeEl) return;
+        var text = codeEl.innerText;
+
+        function markCopied() {
+          btn.textContent = "Copied";
+          btn.dataset.copied = "true";
+          setTimeout(function () {
+            btn.textContent = "Copy";
+            delete btn.dataset.copied;
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      });
+    });
+
+    function fallbackCopy(text, done) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  })();
+</script>

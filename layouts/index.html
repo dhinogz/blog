@@ -1,0 +1,58 @@
+{{ define "main" }}
+<div class="bio-section prose">
+  {{ .Content }}
+</div>
+
+{{ $blogPages := where .Site.RegularPages "Section" "blog" }}
+{{ $tilPages := where .Site.RegularPages "Section" "til" }}
+
+{{ if or (gt (len $blogPages) 0) (gt (len $tilPages) 0) }}
+<hr class="editorial-rule">
+{{ end }}
+
+{{ if gt (len $blogPages) 0 }}
+<section class="home-section" aria-labelledby="recent-writing-heading">
+  <div class="section-header">
+    <h2 id="recent-writing-heading" class="section-kicker">Recent Writing</h2>
+    <a class="section-more" href="{{ "/blog/" | relURL }}">All posts →</a>
+  </div>
+  <ul class="entry-list">
+    {{ range first 5 $blogPages }}
+    <li class="entry-item">
+      <a class="entry-link" href="{{ .RelPermalink }}">
+        <time class="entry-date" datetime='{{ .Date.Format "2006-01-02" }}'>
+          {{ .Date.Format (default "Jan 2, 2006" $.Site.Params.dateFormat) }}
+        </time>
+        <span class="entry-body">
+          <span class="entry-title">{{ .Title }}</span>
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ if gt (len $tilPages) 0 }}
+<section class="home-section" aria-labelledby="recent-notes-heading">
+  <div class="section-header">
+    <h2 id="recent-notes-heading" class="section-kicker">Recent Notes</h2>
+    <a class="section-more" href="{{ "/til/" | relURL }}">All notes →</a>
+  </div>
+  <ul class="entry-list">
+    {{ range first 5 $tilPages }}
+    <li class="entry-item">
+      <a class="entry-link" href="{{ .RelPermalink }}">
+        <time class="entry-date" datetime='{{ .Date.Format "2006-01-02" }}'>
+          {{ .Date.Format (default "Jan 2, 2006" $.Site.Params.dateFormat) }}
+        </time>
+        <span class="entry-body">
+          <span class="entry-title">{{ .Title }}</span>
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

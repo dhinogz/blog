@@ -1,6 +1,5 @@
-<a href="{{ "/" | relURL }}">Home</a>
-<a href="{{ "/blog" | relURL }}">Blog</a>
-<a href="{{ "/til" | relURL }}">TIL</a>
-<a href="{{ "/cv.pdf" | relURL }}">Resume</a>
-<!-- <a href="{{ "/index.xml" | relURL }}">Tech RSS</a> -->
-<a target="_blank" href="{{ "https://www.github.com/dhinogz" | relURL }}">GitHub</a>
+<a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+<a href="{{ "/blog/" | relURL }}"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>Blog</a>
+<a href="{{ "/til/" | relURL }}"{{ if eq .Section "til" }} aria-current="page"{{ end }}>TIL</a>
+<a href="{{ "/cv.pdf" | relURL }}" target="_blank" rel="noopener noreferrer">Resume<span class="ext-arrow" aria-hidden="true">↗</span></a>
+<a href="https://github.com/dhinogz" target="_blank" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a>
