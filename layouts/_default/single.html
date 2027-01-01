@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{ if eq .Section "til" }}
+<a class="article-back" href="{{ "/til/" | relURL }}">← Today I Learned</a>
+{{ else if eq .Section "blog" }}
+<a class="article-back" href="{{ "/blog/" | relURL }}">← Blog</a>
+{{ end }}
+
+<article class="prose">
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    {{ if not .Date.IsZero }}
+    <div class="article-meta">
+      <time datetime='{{ .Date.Format "2006-01-02" }}'>
+        {{ .Date.Format (default "Jan 2, 2006" .Site.Params.dateFormat) }}
+      </time>
+      {{ with .Section }}
+      <span class="article-meta-sep" aria-hidden="true">·</span>
+      <span>{{ if eq . "til" }}TIL{{ else }}{{ title . }}{{ end }}</span>
+      {{ end }}
+      {{ if gt .ReadingTime 0 }}
+      <span class="article-meta-sep" aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} min read</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  {{ .Content }}
+</article>
+
+{{ if or (eq .Section "til") (eq .Section "blog") }}
+<nav class="article-nav" aria-label="Post navigation">
+  {{ with .PrevInSection }}
+  <a href="{{ .RelPermalink }}">← {{ .Title }}</a>
+  {{ else }}
+  <a href="{{ printf "/%s/" .Section | relURL }}">← Back to {{ if eq .Section "til" }}TIL{{ else }}Blog{{ end }}</a>
+  {{ end }}
+
+  {{ with .NextInSection }}
+  <a href="{{ .RelPermalink }}">{{ .Title }} →</a>
+  {{ else }}
+  <a href="{{ printf "/%s/" .Section | relURL }}">All {{ if eq .Section "til" }}notes{{ else }}posts{{ end }} →</a>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

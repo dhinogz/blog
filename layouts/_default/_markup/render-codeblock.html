@@ -1,0 +1,9 @@
+{{- $lang := .Type | default "text" -}}
+{{- $label := .Attributes.title | default $lang -}}
+<div class="code-figure">
+  <div class="code-header">
+    <span class="code-filename">{{ $label }}</span>
+    <button class="copy-button" type="button">Copy</button>
+  </div>
+  {{- transform.Highlight .Inner .Type .Options -}}
+</div>
